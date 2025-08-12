@@ -1,0 +1,53 @@
+erDiagram
+
+    STAGING_RAW {
+        VARCHAR transaction_id
+        VARCHAR transaction_datetime
+        DECIMAL transaction_amount
+        VARCHAR transaction_status
+        VARCHAR transaction_type
+        VARCHAR customer_name
+        VARCHAR identification
+        VARCHAR address
+        VARCHAR phone
+        VARCHAR email
+        VARCHAR platform
+        VARCHAR invoice_number
+        CHAR billing_period
+        DECIMAL invoiced_amount
+        DECIMAL paid_amount
+    }
+
+    CLIENTS {
+        INT id PK
+        VARCHAR full_name
+        VARCHAR identification
+        VARCHAR house_address
+        VARCHAR phone
+        VARCHAR email
+    }
+
+    TRANSACTIONS {
+        VARCHAR id PK
+        INT id_client FK
+        DECIMAL amount
+        ENUM trans_status
+        ENUM trans_type
+        DATETIME date_time
+    }
+
+    INVOICES {
+        VARCHAR invoice_num PK
+        VARCHAR id_transaction FK
+        CHAR period_time
+        DECIMAL payed_amount
+        DECIMAL invoiced_amount
+        ENUM platform
+    }
+
+    STAGING_RAW ||..|| CLIENTS : "loads to"
+    STAGING_RAW ||..|| TRANSACTIONS : "loads to"
+    STAGING_RAW ||..|| INVOICES : "loads to"
+
+    CLIENTS ||--o{ TRANSACTIONS : "has"
+    TRANSACTIONS ||--o{ INVOICES : "generates"

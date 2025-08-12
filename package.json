@@ -1,0 +1,29 @@
+{
+  "name": "assessment_api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  
+  "scripts": {
+    "dev": "vite frontend --open --port 5173",
+    "build": "vite build --base=/ --outDir=dist --emptyOutDir",
+    "preview": "vite preview --port 5173",
+    "seed": "node server/seeders/run_seeders.js"
+  },
+
+
+  "devDependencies": {
+    "vite": "^7.1.0",
+    "csv-parser": "^3.2.0",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.3"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "csv-parser": "^3.2.0",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.3"
+  }
+}
